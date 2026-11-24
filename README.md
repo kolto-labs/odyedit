@@ -124,7 +124,3 @@ keep it intact.
 The window has had no interactive testing. Its logic is covered by tests, and it
 opens all 84 corpus files without falling over, but nobody has yet sat in front
 of it and clicked through a real editing session.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
