@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/kolto-labs/odyedit/compare/v0.2.0...v0.3.0) (2026-12-06)
+
+
+### Features
+
+* write 2DAMEMORY references instead of literal indices ([2470921](https://github.com/kolto-labs/odyedit/commit/24709214b3755711cead6c07363f421f9c392dee))
+
 ## [0.2.0](https://github.com/holowan-biolabs/odyedit/compare/v0.1.0...v0.2.0) (2026-08-31)
 
 
