@@ -90,7 +90,7 @@ impl App {
             .file
             .path
             .as_deref()
-            .map(kotor_formats::text::extract_file_path);
+            .map(odyssey_formats::text::extract_file_path);
 
         if let Some(entry) = self.ssfs.get_mut(self.selection.ssf) {
             changed |= widgets::file_field(ui, "File", &mut entry.filename, || {

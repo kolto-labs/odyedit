@@ -94,8 +94,8 @@ impl NamespaceFile {
 
     /// Open the namespaces file beside a mod, if the mod has one.
     pub fn beside(folder: &str) -> Option<Self> {
-        let path = kotor_formats::text::join_path(folder, FILENAME);
-        if !kotor_formats::fsutil::file_exists(&path) {
+        let path = odyssey_formats::text::join_path(folder, FILENAME);
+        if !odyssey_formats::fsutil::file_exists(&path) {
             return None;
         }
         Self::load(&path).ok()

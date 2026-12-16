@@ -230,7 +230,7 @@ pub fn file_field(
         changed = ui.text_edit_singleline(value).changed();
         if ui.button("Browse").clicked() {
             if let Some(path) = browse() {
-                *value = kotor_formats::text::extract_file_name(&path);
+                *value = odyssey_formats::text::extract_file_name(&path);
                 changed = true;
             }
         }

@@ -54,7 +54,7 @@ impl App {
                 .file
                 .path
                 .as_deref()
-                .map(kotor_formats::text::extract_file_path);
+                .map(odyssey_formats::text::extract_file_path);
             changed |= widgets::file_field(ui, "Source file", &mut entry.filename, || {
                 super::pick_any_file("Choose a script", folder)
             });

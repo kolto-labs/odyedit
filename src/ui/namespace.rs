@@ -61,7 +61,7 @@ impl App {
                 .namespaces
                 .path
                 .as_deref()
-                .map(kotor_formats::text::extract_file_name)
+                .map(odyssey_formats::text::extract_file_name)
                 .unwrap_or_else(|| "not found".to_string());
             ui.label(name);
 
@@ -70,7 +70,7 @@ impl App {
                     .file
                     .path
                     .as_deref()
-                    .map(kotor_formats::text::extract_file_path);
+                    .map(odyssey_formats::text::extract_file_path);
                 if let Some(path) = super::pick_file("Choose a variants file", &["ini"], folder) {
                     match NamespaceFile::load(&path) {
                         Ok(file) => {
@@ -98,7 +98,7 @@ impl App {
                     .file
                     .path
                     .as_deref()
-                    .map(kotor_formats::text::extract_file_path);
+                    .map(odyssey_formats::text::extract_file_path);
                 let Some(chosen) = super::save_file_dialog(
                     "Save variants file",
                     &["ini"],
