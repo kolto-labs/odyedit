@@ -1,0 +1,22 @@
+name: Verify odyedit on macOS 15 ARM64
+on:
+  push:
+    branches: [cairo/verify-odyedit-macos-15]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    env:
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dfb179eb2c45bbeedd3572a45b7434c3125d3ecc
+          persist-credentials: false
+      - name: Verify the exact pull request source
+        run: test "$(git rev-parse HEAD)" = dfb179eb2c45bbeedd3572a45b7434c3125d3ecc
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --locked --all-targets
+      - run: cargo test --locked
