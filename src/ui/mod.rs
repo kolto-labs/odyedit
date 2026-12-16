@@ -430,7 +430,7 @@ impl App {
     /// Add compared dialog lines to the append table and give each one a token.
     fn absorb_dialog_lines(
         &mut self,
-        lines: &[kotor_formats::tlk::TlkEntry],
+        lines: &[odyssey_formats::tlk::TlkEntry],
     ) -> Result<(), String> {
         if self.append.is_none() {
             self.append = Some(AppendFile::new());

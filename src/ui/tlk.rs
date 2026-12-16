@@ -62,7 +62,7 @@ impl App {
                 Some(file) => file
                     .path
                     .as_deref()
-                    .map(kotor_formats::text::extract_file_name)
+                    .map(odyssey_formats::text::extract_file_name)
                     .unwrap_or_else(|| DEFAULT_APPEND_FILE.to_string()),
                 None => "not found".to_string(),
             };
@@ -74,7 +74,7 @@ impl App {
                     .file
                     .path
                     .as_deref()
-                    .map(kotor_formats::text::extract_file_path);
+                    .map(odyssey_formats::text::extract_file_path);
                 if let Some(path) = super::pick_any_file("Choose an append file", folder) {
                     match AppendFile::load(&path) {
                         Ok(file) => {
@@ -113,7 +113,7 @@ impl App {
                     .file
                     .path
                     .as_deref()
-                    .map(kotor_formats::text::extract_file_path);
+                    .map(odyssey_formats::text::extract_file_path);
                 let Some(chosen) =
                     super::save_file_dialog("Save append file", &[], folder, DEFAULT_APPEND_FILE)
                 else {

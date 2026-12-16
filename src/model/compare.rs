@@ -32,10 +32,10 @@
 use std::collections::HashMap;
 
 use kotor_diff::changes::ChangesIni;
-use kotor_formats::gff::GffFile;
-use kotor_formats::ssf::SsfFile;
-use kotor_formats::tlk::{TlkEntry, TlkFile};
-use kotor_formats::twoda::TwoDaFile;
+use odyssey_formats::gff::GffFile;
+use odyssey_formats::ssf::SsfFile;
+use odyssey_formats::tlk::{TlkEntry, TlkFile};
+use odyssey_formats::twoda::TwoDaFile;
 
 use crate::ini::IniFile;
 use crate::model::{
@@ -140,9 +140,9 @@ impl MergeReport {
 /// will name too. Anything unrecognised is compared as a structured game file,
 /// which is what most game data is.
 pub fn generate(base_path: &str, modified_path: &str) -> Result<Generated, String> {
-    let name = kotor_formats::text::extract_file_name(modified_path);
-    let extension = kotor_formats::text::extract_file_ext(modified_path).to_ascii_lowercase();
-    let base_extension = kotor_formats::text::extract_file_ext(base_path).to_ascii_lowercase();
+    let name = odyssey_formats::text::extract_file_name(modified_path);
+    let extension = odyssey_formats::text::extract_file_ext(modified_path).to_ascii_lowercase();
+    let base_extension = odyssey_formats::text::extract_file_ext(base_path).to_ascii_lowercase();
 
     // Two files of different kinds are not two versions of one file. Most such
     // pairs fail to parse and say so, but two different structured formats both
@@ -212,7 +212,7 @@ pub fn generate(base_path: &str, modified_path: &str) -> Result<Generated, Strin
 /// Read a file, naming it in the error so the operator knows which one failed.
 fn load<T, F>(path: &str, read: F) -> Result<T, String>
 where
-    F: Fn(&str) -> kotor_formats::error::Result<T>,
+    F: Fn(&str) -> odyssey_formats::error::Result<T>,
 {
     read(path).map_err(|error| format!("{path}: {error}"))
 }
@@ -338,7 +338,7 @@ fn split_numbered(key: &str) -> Option<(&str, u32)> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kotor_formats::twoda::build;
+    use odyssey_formats::twoda::build;
 
     fn generated_for(base: &TwoDaFile, modified: &TwoDaFile) -> Generated {
         let mut changes = ChangesIni::new();

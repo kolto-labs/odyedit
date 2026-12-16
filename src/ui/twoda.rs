@@ -105,7 +105,7 @@ impl App {
             .file
             .path
             .as_deref()
-            .map(kotor_formats::text::extract_file_path);
+            .map(odyssey_formats::text::extract_file_path);
 
         if let Some(entry) = self.tables.get_mut(self.selection.table) {
             changed |= widgets::file_field(ui, "File", &mut entry.filename, || {
@@ -308,8 +308,8 @@ impl App {
             return Vec::new();
         }
 
-        let path = kotor_formats::text::join_path(&folder, &entry.filename);
-        let Ok(table) = kotor_formats::twoda::TwoDaFile::load(&path) else {
+        let path = odyssey_formats::text::join_path(&folder, &entry.filename);
+        let Ok(table) = odyssey_formats::twoda::TwoDaFile::load(&path) else {
             return Vec::new();
         };
 

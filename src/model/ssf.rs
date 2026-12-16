@@ -20,7 +20,7 @@ use crate::ini::IniFile;
 use crate::model::{list_entries, write_list, SSF_LIST};
 
 /// The soundset entries, in the order the format stores them.
-pub use kotor_formats::ssf::ENTRY_LABELS;
+pub use odyssey_formats::ssf::ENTRY_LABELS;
 
 /// One change to one soundset entry.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

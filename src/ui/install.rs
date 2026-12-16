@@ -113,7 +113,7 @@ impl App {
             .file
             .path
             .as_deref()
-            .map(kotor_formats::text::extract_file_path);
+            .map(odyssey_formats::text::extract_file_path);
 
         let Some(folder) = self.installs.get_mut(self.selection.install) else {
             ui.label(egui::RichText::new("Pick a destination first.").weak());
@@ -124,7 +124,7 @@ impl App {
             if let Some(paths) = pick_files("Choose files to install", folder_path.clone()) {
                 for path in paths {
                     folder.files.push(InstallFile {
-                        filename: kotor_formats::text::extract_file_name(&path),
+                        filename: odyssey_formats::text::extract_file_name(&path),
                         replace: false,
                     });
                 }

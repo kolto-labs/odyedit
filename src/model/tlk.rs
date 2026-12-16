@@ -20,7 +20,7 @@
 //! complaint and leaves them alone, but the entries it writes are the
 //! `StrRef<token>=<index>` form, which every patcher understands.
 
-use kotor_formats::tlk::{TlkEntry, TlkFile};
+use odyssey_formats::tlk::{TlkEntry, TlkFile};
 
 use crate::ini::IniFile;
 use crate::model::TLK_LIST;
@@ -141,14 +141,14 @@ pub fn add_mapping(mappings: &mut Vec<TokenMapping>, index: u32) -> u32 {
 /// `kotor-formats` recalculates it when the entry goes in.
 fn entry_for(text: &str, sound: &str) -> TlkEntry {
     let sound = sound.trim();
-    let mut flags = kotor_formats::tlk::FLAG_TEXT_PRESENT;
+    let mut flags = odyssey_formats::tlk::FLAG_TEXT_PRESENT;
     if !sound.is_empty() {
-        flags |= kotor_formats::tlk::FLAG_SOUND_PRESENT;
+        flags |= odyssey_formats::tlk::FLAG_SOUND_PRESENT;
     }
 
     TlkEntry {
         flags,
-        sound_resref: kotor_formats::latin1::encode_fixed::<16>(sound),
+        sound_resref: odyssey_formats::latin1::encode_fixed::<16>(sound),
         text: text.to_string(),
         ..TlkEntry::default()
     }
@@ -185,7 +185,7 @@ impl AppendFile {
     }
 
     /// Open an append file.
-    pub fn load(path: &str) -> kotor_formats::error::Result<Self> {
+    pub fn load(path: &str) -> odyssey_formats::error::Result<Self> {
         Ok(Self {
             tlk: TlkFile::load(path)?,
             path: Some(path.to_string()),
@@ -195,8 +195,8 @@ impl AppendFile {
 
     /// Open the append file sitting beside an instruction file, if there is one.
     pub fn beside(folder: &str, name: &str) -> Option<Self> {
-        let path = kotor_formats::text::join_path(folder, name);
-        if !kotor_formats::fsutil::file_exists(&path) {
+        let path = odyssey_formats::text::join_path(folder, name);
+        if !odyssey_formats::fsutil::file_exists(&path) {
             return None;
         }
         Self::load(&path).ok()
@@ -229,7 +229,7 @@ impl AppendFile {
     }
 
     /// Append a string and return the index it landed on.
-    pub fn append(&mut self, text: &str, sound: &str) -> kotor_formats::error::Result<u32> {
+    pub fn append(&mut self, text: &str, sound: &str) -> odyssey_formats::error::Result<u32> {
         let index = self.tlk.add_entry(entry_for(text, sound))?;
         self.dirty = true;
         Ok(index)
@@ -241,7 +241,7 @@ impl AppendFile {
         index: u32,
         text: &str,
         sound: &str,
-    ) -> kotor_formats::error::Result<()> {
+    ) -> odyssey_formats::error::Result<()> {
         self.tlk
             .replace_entry(index as usize, entry_for(text, sound))?;
         self.dirty = true;
@@ -249,7 +249,7 @@ impl AppendFile {
     }
 
     /// Write the file back.
-    pub fn save(&mut self) -> kotor_formats::error::Result<()> {
+    pub fn save(&mut self) -> odyssey_formats::error::Result<()> {
         let path = self.path.clone();
         self.tlk.save(path.as_deref())?;
         if let Some(path) = path {
@@ -260,7 +260,7 @@ impl AppendFile {
     }
 
     /// Write the file to a chosen place, which becomes its new home.
-    pub fn save_as(&mut self, path: &str) -> kotor_formats::error::Result<()> {
+    pub fn save_as(&mut self, path: &str) -> odyssey_formats::error::Result<()> {
         self.tlk.save(Some(path))?;
         self.path = Some(path.to_string());
         self.dirty = false;

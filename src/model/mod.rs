@@ -172,7 +172,7 @@ impl ChangesFile {
     /// Name to show in the title bar.
     pub fn display_name(&self) -> String {
         match &self.path {
-            Some(path) => kotor_formats::text::extract_file_name(path),
+            Some(path) => odyssey_formats::text::extract_file_name(path),
             None => "untitled".to_string(),
         }
     }
@@ -181,7 +181,7 @@ impl ChangesFile {
     pub fn folder(&self) -> Option<String> {
         self.path
             .as_deref()
-            .map(kotor_formats::text::extract_file_path)
+            .map(odyssey_formats::text::extract_file_path)
     }
 }
 
