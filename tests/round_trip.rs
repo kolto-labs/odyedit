@@ -258,6 +258,7 @@ fn comments_survive_an_edit_elsewhere() {
     assert!(out.contains("Table0=spells.2da"));
 }
 
+#[cfg(feature = "gui")]
 #[test]
 fn the_editor_opens_a_real_file_without_falling_over() {
     // Constructing the window's state is where every panel's buffer is filled
