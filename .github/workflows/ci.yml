@@ -46,7 +46,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       # Everything but the window has to keep compiling on its own, so the
       # model and the INI layer stay usable from a tool that has no display.
-      - run: cargo test --locked --no-default-features --lib
+      - run: cargo test --locked --no-default-features
 
   lint:
     name: format and clippy
